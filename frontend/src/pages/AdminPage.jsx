@@ -9,7 +9,8 @@ const AdminPage = () => {
   useEffect(() => {
     const fetchRegistrations = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/registrations');
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const response = await axios.get(`${apiUrl}/api/registrations`);
         setRegistrations(response.data.data);
       } catch (err) {
         console.error("Error fetching registrations:", err);
